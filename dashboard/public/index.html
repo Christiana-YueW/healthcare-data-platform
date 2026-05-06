@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HealthDB Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Chart.js for billing chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo-area">
+          <div class="logo-circle">H</div>
+          <div class="logo-text">
+            <div class="title">HealthDB</div>
+            <div class="subtitle">Clinical Billing</div>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-btn active" data-view="patients">Patients</button>
+          <button class="nav-btn" data-view="billing">Billing</button>
+          <button class="nav-btn" data-view="about">About / Tech</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="badge">P5 · GUI + PSM</div>
+          <div>DAMG 6210 · Group 06</div>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title" id="topbar-title">Patients</div>
+          <div class="topbar-actions">
+            <button id="refresh-btn" class="btn ghost btn-sm">Refresh</button>
+            <button id="new-patient-btn" class="btn primary btn-sm">
+              New Patient
+            </button>
+          </div>
+        </header>
+
+        <div class="global-status" id="global-status">Ready.</div>
+
+        <!-- PATIENTS VIEW -->
+        <section id="view-patients" class="view active">
+          <div class="card">
+            <div class="card-header">
+              <h2>Patient Registry</h2>
+              <p class="muted">
+                Create, search, edit, and delete patient records stored in SQL
+                Server.
+              </p>
+            </div>
+
+            <div class="card-header">
+              <div class="search-area">
+                <input
+                  id="patient-search"
+                  type="text"
+                  placeholder="Search by ID, name, or phone"
+                />
+              </div>
+              <div class="filter-row">
+                <label class="compact-label">
+                  Gender
+                    <select id="patient-gender-filter">
+                        <option value="all">All</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>                  
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+
+                </label>
+                <label class="compact-label">
+                  Sort by
+                  <select id="patient-sort">
+                    <option value="id_desc">ID (newest)</option>
+                    <option value="id_asc">ID (oldest)</option>
+                    <option value="name_asc">Name A→Z</option>
+                    <option value="name_desc">Name Z→A</option>
+                  </select>
+                </label>
+                <button
+                  id="patient-clear-filters"
+                  type="button"
+                  class="btn ghost btn-sm"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>First</th>
+                    <th>Last</th>
+                    <th>DOB</th>
+                    <th>Gender</th>
+                    <th>Emergency Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="patients-tbody"></tbody>
+              </table>
+              <div id="patients-empty" class="empty-state">
+                No patients found.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BILLING VIEW -->
+        <section id="view-billing" class="view">
+          <div class="card-grid">
+            <div class="card metric-card">
+              <div class="metric-label">Total Charges</div>
+              <div
+                class="metric-value"
+                id="metric-total-charges-value"
+              >
+                $0.00
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-label">Total Insurance Paid</div>
+              <div
+                class="metric-value"
+                id="metric-total-insurance-value"
+              >
+                $0.00
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-label">Total Patient Paid</div>
+              <div
+                class="metric-value"
+                id="metric-total-patient-value"
+              >
+                $0.00
+              </div>
+            </div>
+            <div class="card metric-card">
+              <div class="metric-label">Total Outstanding</div>
+              <div
+                class="metric-value"
+                id="metric-total-outstanding-value"
+              >
+                $0.00
+              </div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2>Patient-Level Billing Overview</h2>
+              <div class="filter-row">
+                <label class="compact-label">
+                  Metric
+                  <select id="billing-metric-select">
+                    <option value="outstanding">
+                      Outstanding Balance
+                    </option>
+                    <option value="charges">Total Charges</option>
+                    <option value="patientPaid">Patient Paid</option>
+                    <option value="insurancePaid">
+                      Insurance Paid
+                    </option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <canvas id="billing-chart" height="160"></canvas>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Record Patient Payment</h2>
+              <p class="muted">
+                Calls <strong>SP_RecordPatientPayment</strong> and
+                refreshes the aggregated billing dashboard.
+              </p>
+            </div>
+            <form id="payment-form" class="inline-form">
+              <div class="form-row">
+                <label>
+                  Patient ID
+                  <input
+                    id="pay-patient-id"
+                    type="number"
+                    min="1"
+                    placeholder="e.g. 1"
+                  />
+                </label>
+                <label>
+                  Encounter ID
+                  <input
+                    id="pay-encounter-id"
+                    type="number"
+                    min="1"
+                    placeholder="e.g. 1"
+                  />
+                </label>
+                <label>
+                  Amount
+                  <input
+                    id="pay-amount"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="e.g. 100"
+                  />
+                </label>
+                <label>
+                  Method
+                  <select id="pay-method">
+                    <option value="">Select</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Check">Check</option>
+                  </select>
+                </label>
+                <div class="form-actions">
+                  <button type="submit" class="btn primary btn-sm">
+                    Record Payment
+                  </button>
+                </div>
+              </div>
+              <div class="status" id="payment-status"></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ABOUT / TECH VIEW -->
+        <section id="view-about" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2>Implementation Overview</h2>
+            </div>
+
+            <ul>
+              <li>
+                <strong>Patients tab</strong> – CRUD against the
+                <code>Patient</code> table.
+              </li>
+              <li>
+                <strong>Billing dashboard</strong> – uses aggregate view /
+                stored procedure output (totals + per-patient rows).
+              </li>
+              <li>
+                <strong>Record Patient Payment</strong> – frontend calls
+                our backend API, which executes
+                <code>SP_RecordPatientPayment</code> with input/output
+                parameters.
+              </li>
+              <li>
+                Error handling, validation, and status feedback are shown
+                in the UI.
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- PATIENT MODAL -->
+    <div class="modal" id="patient-modal">
+      <div class="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="patient-modal-title">New Patient</h2>
+          <button
+            id="patient-modal-close"
+            type="button"
+            class="icon-btn"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="patient-form">
+          <input type="hidden" id="patient-id" />
+          <div class="modal-body">
+            <label>
+              First Name
+              <input
+                id="first-name-input"
+                type="text"
+                placeholder="First name"
+              />
+            </label>
+            <label>
+              Last Name
+              <input
+                id="last-name-input"
+                type="text"
+                placeholder="Last name"
+              />
+            </label>
+            <label>
+              Date of Birth
+              <input id="dob-input" type="date" />
+            </label>
+            <label>
+              Gender
+                <select id="gender-input">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>                   
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+
+            </label>
+            <label>
+              Emergency Contact Phone
+              <input
+                id="ec-phone-input"
+                type="tel"
+                placeholder="Optional"
+              />
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="patient-cancel-btn"
+              class="btn ghost btn-sm"
+            >
+              Cancel
+            </button>
+            <button type="submit" class="btn primary btn-sm">
+              Save
+            </button>
+          </div>
+          <div class="status" id="patient-form-status"></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

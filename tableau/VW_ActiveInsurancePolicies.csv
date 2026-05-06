@@ -1,0 +1,11 @@
+patient_id,Patient_FirstName,Patient_LastName,policy_id,policy_number,policy_order,effective_date,expiration_date,coverage_rate,deductible,out_of_pocket_max,Company_Name,Company_Email,company_city,company_state
+1,John,Smith,1,BCBS-123456,Primary,2025-01-01,2025-12-31,80.00,1000.00,5000.00,Blue Cross Blue Shield,info@bcbs.com,Boston,MA
+2,Sarah,Johnson,2,AETNA-789012,Primary,2025-01-01,2025-12-31,90.00,500.00,3000.00,Aetna,contact@aetna.com,Hartford,CT
+3,Michael,Williams,3,UHC-345678,Primary,2025-01-01,2025-12-31,85.00,750.00,4000.00,UnitedHealthcare,help@uhc.com,Minnetonka,MN
+4,Emily,Brown,4,BCBS-901234,Primary,2025-01-01,2025-12-31,80.00,1000.00,5000.00,Blue Cross Blue Shield,info@bcbs.com,Boston,MA
+5,David,Jones,5,CIGNA-567890,Primary,2025-01-01,2025-12-31,75.00,1500.00,6000.00,Cigna,service@cigna.com,Bloomfield,CT
+6,Jessica,Garcia,6,HUMANA-234567,Primary,2025-01-01,2025-12-31,85.00,800.00,4500.00,Humana,info@humana.com,Louisville,KY
+7,Christopher,Miller,7,KAISER-890123,Primary,2025-01-01,2025-12-31,90.00,500.00,3500.00,Kaiser Permanente,contact@kaiserpermanente.org,Oakland,CA
+8,Amanda,Davis,8,ANTHEM-456789,Primary,2025-01-01,2025-12-31,80.00,1200.00,5500.00,Anthem,help@anthem.com,Indianapolis,IN
+9,Matthew,Rodriguez,9,CENTENE-012345,Primary,2025-01-01,2025-12-31,75.00,1000.00,4800.00,Centene,support@centene.com,St. Louis,MO
+10,Jennifer,Martinez,10,MOLINA-678901,Primary,2025-01-01,2025-12-31,80.00,900.00,4200.00,Molina Healthcare,info@molinahealthcare.com,Long Beach,CA

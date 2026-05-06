@@ -1,0 +1,13 @@
+provider_id,first_name,last_name,specialty,provider_type,department,Total_Encounters_Count,Billing_Encounters_Count
+1,David,Anderson,Cardiology,Physician,Cardiology,1,1
+10,Linda,Moore,Cardiology,Nurse Practitioner,Cardiology,1,1
+1,David,Anderson,Cardiology,Physician,Emergency Medicine,1,1
+4,Lisa,Rodriguez,Emergency Medicine,Physician,Emergency Medicine,3,2
+7,James,Wilson,Internal Medicine,Physician,General Medicine,1,1
+8,Patricia,Taylor,General Practice,Physician,General Medicine,1,1
+5,William,Lee,Orthopedics,Specialist,Orthopedics,2,2
+6,Maria,Hernandez,Pediatrics,Physician,Pediatrics,1,1
+2,Jennifer,Martinez,Radiology,Physician,Radiology,2,2
+7,James,Wilson,Internal Medicine,Physician,Radiology,1,1
+3,Robert,Garcia,Surgery,Specialist,Surgery,1,1
+9,Richard,Thomas,Trauma Surgery,Specialist,Trauma Center,1,1

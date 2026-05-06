@@ -1,0 +1,11 @@
+patient_id,first_name,last_name,Total_Charged,Total_Insurance_Approved,Total_Patient_Paid,Outstanding_Balance
+1,John,Smith,710.00,728.00,257.00,-275.00
+2,Sarah,Johnson,350.00,307.50,42.50,0.00
+3,Michael,Williams,5000.00,4250.00,750.00,0.00
+4,Emily,Brown,800.00,640.00,160.00,0.00
+5,David,Jones,3910.00,2707.50,1002.50,200.00
+6,Jessica,Garcia,390.00,331.50,58.50,0.00
+7,Christopher,Miller,330.00,369.00,41.00,-80.00
+8,Amanda,Davis,220.00,88.00,72.00,60.00
+9,Matthew,Rodriguez,1300.00,975.00,325.00,0.00
+10,Jennifer,Martinez,200.00,160.00,40.00,0.00

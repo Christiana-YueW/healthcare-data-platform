@@ -1,0 +1,23 @@
+{
+  "name": "healthdb-dashboard",
+  "version": "1.0.0",
+  "description": "Express-based dashboard for interacting with the HealthDB healthcare operations database.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "healthcare",
+    "sql-server",
+    "dashboard",
+    "express",
+    "database"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mssql": "^12.1.1"
+  }
+}
